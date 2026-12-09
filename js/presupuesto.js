@@ -21,11 +21,12 @@ function calcular() {
 
 // Reglas de validación de los datos de contacto
 const reglas = {
-  nombre:    [/^[A-Za-zÁÉÍÓÚÜÑáéíóúüñ ]{1,15}$/, 'Solo letras, máximo 15 caracteres.'],
-  apellidos: [/^[A-Za-zÁÉÍÓÚÜÑáéíóúüñ ]{1,40}$/, 'Solo letras, máximo 40 caracteres.'],
-  telefono:  [/^\d{9}$/, 'Solo números, 9 dígitos.'],
+  nombre:    [/^[A-Za-zÁÉÍÓÚÜÑáéíóúüñ ]{1,15}$/, 'Introduce un nombre de máximo 15 caracteres.'],
+  apellidos: [/^[A-Za-zÁÉÍÓÚÜÑáéíóúüñ ]{1,40}$/, 'Introduce un apellido de máximo 40 caracteres.'],
+  telefono:  [/^\d{9}$/, 'Introduce un número telefónico válido de 9 dígitos.'],
   email:     [/^[\w.+-]+@[\w-]+(\.[\w-]+)+$/, 'Introduce un correo válido (ej. nombre@dominio.com).']
 };
+
 function validar(id) {
   const patron = reglas[id][0];
   const mensaje = reglas[id][1];

@@ -1,17 +1,23 @@
 // Galería dinámica: se genera desde un array, con filtros por categoría y visor ampliado
 const fotos = [
-  {src:'../galeria/foto1.svg', alt:'Canapés variados', cat:'Cóctel',
+  {src:'../galeria/canape1.jpg', alt:'Canapés variados', cat:'Cóctel',
     desc:'Selección de canapés fríos y calientes, ideales para recepciones y cócteles de bienvenida.'},
-  {src:'../galeria/foto2.svg', alt:'Brochetas de verduras', cat:'Cóctel',
+
+  {src:'../galeria/brocheta.jpg', alt:'Brochetas de verduras', cat:'Cóctel',
     desc:'Brochetas de verduras de temporada a la parrilla, una opción ligera y vegetariana.'},
-  {src:'../galeria/foto3.svg', alt:'Mesa de banquete', cat:'Banquete',
+
+  {src:'../galeria/mesa.jpg', alt:'Mesa de banquete', cat:'Banquete',
     desc:'Montaje completo de mesa para banquetes de boda y celebraciones con servicio a la mesa.'},
-  {src:'../galeria/foto4.svg', alt:'Pastel nupcial', cat:'Postres',
+
+  {src:'../galeria/pastel.jpg', alt:'Pastel nupcial', cat:'Postres',
     desc:'Pastel nupcial de varios pisos, personalizado según el estilo y los sabores de los novios.'},
-  {src:'../galeria/foto5.svg', alt:'Tartaletas de fruta', cat:'Postres',
+
+  {src:'../galeria/tartaleta.jpg', alt:'Tartaletas de fruta', cat:'Postres',
     desc:'Tartaletas artesanas con crema pastelera y fruta fresca, perfectas para el final del evento.'},
-  {src:'../galeria/foto6.svg', alt:'Brunch de empresa', cat:'Brunch',
+
+  {src:'../galeria/brunch.jpg', alt:'Brunch de empresa', cat:'Brunch',
     desc:'Brunch para eventos corporativos con opciones dulces y saladas, zumos naturales y café.'}
+
 ];
 const categorias = ['Todas', 'Cóctel', 'Banquete', 'Postres', 'Brunch'];
 
@@ -22,23 +28,32 @@ const visorImg = document.getElementById('visor-img');
 const visorTitulo = document.getElementById('visor-titulo');
 const visorDesc = document.getElementById('visor-desc');
 
+let visibles = []; // fotos de la categoría que se está mostrando
+let actual = 0;    // posición de la foto abierta en el visor
+
+function mostrar(i) {
+  actual = (i + visibles.length) % visibles.length;
+  const f = visibles[actual];
+  visorImg.src = f.src;
+  visorImg.alt = f.alt;
+  visorTitulo.textContent = f.alt;
+  visorDesc.textContent = f.desc;
+}
+
 // Muestra las fotos de la categoría elegida
 function pintar(cat) {
   galeria.innerHTML = '';
-  for (const f of fotos) {
-    if (cat !== 'Todas' && f.cat !== cat) continue;
+  visibles = fotos.filter(f => cat === 'Todas' || f.cat === cat);
+  visibles.forEach((f, i) => {
     const img = document.createElement('img');
     img.src = f.src;
     img.alt = f.alt;
     img.onclick = () => {
-      visorImg.src = f.src;
-      visorImg.alt = f.alt;
-      visorTitulo.textContent = f.alt;
-      visorDesc.textContent = f.desc;
+      mostrar(i);
       visor.showModal();
     };
     galeria.appendChild(img);
-  }
+  });
 }
 
 // Crea un botón por categoría
@@ -56,4 +71,10 @@ for (const cat of categorias) {
 }
 
 document.getElementById('cerrar').onclick = () => visor.close();
+
+// Pasar de una foto a otra con las flechas del teclado (Escape cierra el visor)
+visor.addEventListener('keydown', (e) => {
+  if (e.key === 'ArrowLeft') mostrar(actual - 1);
+  if (e.key === 'ArrowRight') mostrar(actual + 1);
+});
 pintar('Todas');

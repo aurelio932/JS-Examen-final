@@ -6,16 +6,19 @@
     <title>Presupuesto | Sabor &amp; Sal Catering</title>
     <link rel="stylesheet" href="../css/estilos.css">
 </head>
-    <body>
+    <body class="pagina-presupuesto">
+        
 <!--Creamos la cabecera con el logotipo y la barra de Nav fija-->
     <header>
         <a class="logo" href="../index.html">Sabor &amp; Sal Catering</a>
         <nav aria-label="Principal"><ul><li><a href="../index.html">Inicio</a></li>
             <li><a href="galeria.html">Galería</a></li>
-            <li><a href="presupuesto.html">Presupuesto</a></li>
+            <li><a href="presupuesto.html" aria-current="page">Presupuesto</a></li>
             <li><a href="contacto.html">Contacto</a></li></ul></nav>
     </header>
+
          <main>
+<!--Creamos la seccion de presupuesto, en ella vamos a poner un formulario para que el cliente pueda rellenar los datos de contacto-->
         <section>
             <h1>Solicita tu presupuesto</h1>
             <h2>Rellena el formulario</h2>
@@ -41,7 +44,7 @@
                     <p class="err" id="err-telefono"></p> 
                  </fieldset>
 
-                 <!--Creamos otro fieldset para los campos del formulario para que escoja los tipos de producto, ademas de extras y acepte las condiciones y envio -->
+<!--Creamos otro fieldset para los campos del formulario para que escoja los tipos de producto, ademas de extras y acepte las condiciones y envio -->
                  <fieldset>
                     <legend>Presupuesto</legend>
                     <label for="producto">Elige el tipo de producto:</label>
@@ -52,6 +55,7 @@
                         <option value="250">Brunch de empresa (250 €)</option>
                         <option value="otro">Otro</option>
                     </select>
+                    
                     <label  for="plazo">Plazo de entrega en días (5% desde 15, 10% desde 30, 15% desde 60)</label>
                     <input type="number" id="plazo" name="plazo" min="1" max="365" placeholder="Días" required>
                     <p>Elige los extras:</p>
@@ -65,7 +69,7 @@
                  </fieldset>
                  <fieldset>
                     <legend>Aceptación de condiciones y envío</legend>
-                    <label><input type="checkbox" id="privacidad" name="privacidad" required> Acepto las condiciones del servicio</label>
+                    <label class="condiciones"><input type="checkbox" id="privacidad" name="privacidad" required> Acepto las condiciones del servicio</label>
                     <p class="err" id="err-privacidad"></p>
                     <button type="submit">Enviar</button>
                     <button type="reset" class="sec">Borrar datos</button>
@@ -76,8 +80,7 @@
         </section>
          </main>
 
-        <!--Pie de página: el cual se encontrara en todas las páginas en ello encontraremos: redes sociales, dirección y aviso legal -->
-
+<!--Pie de página: el cual se encontrara en todas las páginas en ello encontraremos: redes sociales, dirección y aviso legal -->
         <footer>
             <p>
                 <a href="https://www.instagram.com/"><img src="../galeria/instagram.svg" alt="Instagram"></a>

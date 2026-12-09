@@ -1,5 +1,9 @@
-:root {--rem: #6b1f3a; --aza:#f2b705; --gris:#f3f1f4}
+/* Variables de color y tipografía */
+
+:root {--rem: #6b1f3a; --aza:#f2b705; --gris:#f3f1f4; --mostaza:#e8c51c}
 *{box-sizing:border-box}
+
+/* Estilos generales de la página */
 body{
     margin:0;
     font-family:system-ui, sans-serif;
@@ -7,6 +11,8 @@ body{
     line-height: 1.6;
     background-color: var(--gris);
 }
+
+/* Encabezados */
 h1,h2,h3{
     font-family: georgia, "times new roman", serif;
     line-height: 1.2;
@@ -14,55 +20,67 @@ h1,h2,h3{
 }
 
 /* Cabecera y navegación fija */
+
 header{
     position: sticky;
     top: 0;
     z-index: 10;
-    background-color: var(--rem);
+    background-color: var(--mostaza);
     display: flex;
     justify-content: space-between;
     align-items: center;
     flex-wrap: wrap;
     padding: 1rem;
 }
+
+/* Logo y navegación */
 .logo{
     font-family: georgia, "times new roman", serif;
     font-size: 1.4rem;
     font-weight: 700;
-    color: var(--aza);
+    color: var(--rem);
     text-decoration: none;
     width: 100px;
     height: auto;
 }
 .logo span{
-    color: var(--aza);
+    color: var(--rem);
 }
+
+/* Menú de navegación */
 nav ul{
     list-style: none;
     display: flex;
     margin: 0;
     padding: 0;
 }
+/* Enlaces de navegación */
 nav a {
     color: #ac3636;
+    font-weight: 700;
     text-decoration: none;
     padding: 3rem;
     border-radius: 5px 2px;
 }
+/* Enlaces de navegación activos o al pasar el ratón */
+
 nav a:hover, nav a[aria-current="page"]{
-    border-bottom-color: var(--aza);
-    color: var(--aza);
+    border-bottom-color: var(--rem);
+    color: var(--rem);
 }
+
+
 a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible{
     outline: 2px solid var(--aza);
     outline-offset: 2px;
 }
-
+/* Contenido principal */
 main {
     margin: 0 auto;
     max-width: 1100px;
     padding: 0 1rem 5% 3rem;
 }
+/* Sección de introducción con fondo de color y texto en blanco */
 
 .hero{
     background-color: var(--rem);
@@ -81,6 +99,8 @@ main {
     max-width: 34rem;
     font-size: 1.15rem;
 }
+
+/* Botones y enlaces con apariencia de botón */
 .btn,button{
     background-color: var(--aza);
     color:black;
@@ -98,11 +118,14 @@ button.sec{
     background-color: var(--gris);
     color: var(--rem);
 }
+
+/* Sección de noticias y opiniones */
 .grid{
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
     gap: 2rem;
 }
+
 .grid article, blockquote{
     margin: 0;
     padding: 1rem;
@@ -117,6 +140,7 @@ fieldset{
     padding: 0;
     margin: 0;
 }
+
 legend{
     font-size: 1.5rem;
     font-weight: 700;
@@ -139,6 +163,14 @@ input, input[type="text"], input[type="email"], input[type="tel"], input[type="n
     border: 1px solid #ccc;
     font-size: 1rem;
     margin-bottom: 1rem;
+}
+
+/* Centrar "Acepto las condiciones del servicio" para que se muestre correctamente y mas visible */
+.condiciones{
+    text-align: center;
+}
+.condiciones input{
+    width: auto;
 }
 
 .extras label{
@@ -166,6 +198,7 @@ output{
 }
 
 /* Galería de imágenes */
+
 .filtros{
     display: flex;
     gap: 5rem;
@@ -188,23 +221,31 @@ output{
 .galeria img{
     width: 100%;
     height: auto;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
     display: block;
     border-radius: 4px;
     cursor: zoom-in;
 }
 
+/* Visor de imágenes */
 dialog{
     border: 0;
     padding: 1rem;
-    max-width: 90vw;
+    width: min(600px, 90vw); /* mismo ancho para todas las imágenes del visor */
+    box-sizing: border-box;
 }
 dialog::backdrop{
     background: rgba(0,0,0,.7);
 }
 
+/* Imagen del visor: misma proporción para todas y recortando sin deformar la foto */
 dialog img {
-    max-width: 100%;
-    max-height: 70vh;
+    width: 100%;
+    aspect-ratio: 4 / 3;      
+    max-height: 60vh;
+    object-fit: cover;        
+    border-radius: 4px;
     display: block;
     margin-bottom: .8rem;
 }
@@ -215,19 +256,16 @@ dialog h3 {
 
 dialog p {
     margin: 0 0 .8rem;
-    max-width: 60ch;
     line-height: 1.4;
 }
 
-/* Mapa */
-
+/* Mapa con el tamaño adecuado */
 #mapa{
     height: 420px;
     border-radius: 4px;
 }
 
 /* Footer de todas las páginas */
-
 footer{
     background-color: #000;
     color: #fff;
@@ -239,6 +277,7 @@ footer a {
     color: var(--aza);
 }
 
+/* Iconos de redes sociales en el footer */
 footer img{
     width: 30px;
     height: 30px;
@@ -250,3 +289,162 @@ address{
 }
 
 @media(max-width:600px){nav ul{gap: 8rem; flex-wrap: wrap;}}
+
+/* Presupuesto: foto de fondo en toda la página que solo se vera en la página de presupuesto */
+.pagina-presupuesto{
+    background-image: url("../galeria/Empleo.jpg");
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+}
+
+/* Panel blanco semitransparente para que el formulario se lea bien */
+.pagina-presupuesto main section{
+    background-color: rgba(255,255,255,.88);
+    border-radius: 12px;
+    padding: 1.5rem 2rem;
+    margin-top: 2rem;
+    max-width: 650px;
+}
+
+/* Encabezado de la página de inicio que va fijo */
+.pagina-inicio header{
+    position: fixed;
+    left: 0;
+    right: 0;
+    background-color: transparent;
+    transition: background-color .4s ease, box-shadow .4s ease;
+}
+.pagina-inicio header .logo,
+.pagina-inicio header nav a{
+    color: #fff;
+    transition: color .4s ease;
+}
+
+.pagina-inicio header.solido{
+    background-color: var(--mostaza);
+    box-shadow: 0 2px 10px rgba(0,0,0,.2);
+}
+.pagina-inicio header.solido .logo{ color: var(--rem); }
+.pagina-inicio header.solido nav a{ color: #ac3636; }
+.pagina-inicio header.solido nav a:hover,
+.pagina-inicio header.solido nav a[aria-current="page"]{ color: var(--rem); }
+
+/* Portada con foto de fondo y texto centrado */
+.portada{
+    min-height: 65vh;   
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 7rem 1rem 3rem;
+    color: #fff;
+    background: linear-gradient(rgba(0,0,0,.55), rgba(0,0,0,.55)),
+                url("../galeria/Amarillo.jpg") center / cover no-repeat;
+}
+.portada-texto{
+    max-width: 46rem;
+}
+.portada h1{
+    color: #fff;
+    font-size: clamp(2rem, 5vw, 3.4rem);
+    text-transform: uppercase;
+    letter-spacing: .04em;
+    margin: 0 0 1.2rem;
+}
+.portada p{
+    font-size: 1.15rem;
+    margin: 0 auto 2rem;
+    max-width: 36rem;
+}
+.portada .antetitulo{
+    color: var(--aza);
+    text-transform: uppercase;
+    letter-spacing: .35em;
+    font-size: .95rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+}
+.portada .btn{
+    text-transform: uppercase;
+    letter-spacing: .1em;
+    padding: 1rem 2.2rem;
+}
+
+/*Texto centrado al abrir la página */
+.portada-texto > *{
+    animation: entrar .9s ease both;
+}
+.portada-texto > :nth-child(2){ animation-delay: .15s; }
+.portada-texto > :nth-child(3){ animation-delay: .3s; }
+.portada-texto > :nth-child(4){ animation-delay: .45s; }
+@keyframes entrar{
+    from{ opacity: 0; transform: translateY(30px); }
+    to{ opacity: 1; transform: none; }
+}
+
+.titulo{
+    text-align: center;
+    text-transform: uppercase;
+    letter-spacing: .08em;
+    font-size: clamp(1.8rem, 4vw, 2.6rem);
+    margin: 4rem 0 2rem;
+}
+
+.titulo small{
+    display: block;
+    font-family: system-ui, sans-serif;
+    font-size: .9rem;
+    font-weight: 600;
+    letter-spacing: .35em;
+    color: #777;
+    margin-bottom: .4rem;
+}
+
+.titulo::after{
+    content: "";
+    display: block;
+    width: 60px;
+    height: 3px;
+    background-color: var(--aza);
+    margin: 1rem auto 0;
+}
+
+@media (prefers-reduced-motion: reduce){
+    .portada-texto > *{ animation: none; }
+}
+
+.grid article.servicio{
+    padding: 0;
+    border-left: 0;
+    border-radius: 8px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 4px 14px rgba(0,0,0,.08);
+}
+.servicio img{
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    display: block;
+}
+.servicio h3, .servicio p{
+    margin-left: 1.2rem;
+    margin-right: 1.2rem;
+}
+.servicio h3{
+    text-transform: uppercase;
+    letter-spacing: .05em;
+}
+.servicio-botones{
+    margin: auto 1.2rem 1.2rem;   /* empuja los botones al fondo de la tarjeta */
+    display: flex;
+    gap: .6rem;
+    flex-wrap: wrap;
+}
+.servicio-botones .btn{
+    text-transform: uppercase;
+    font-size: .85rem;
+    letter-spacing: .05em;
+}
