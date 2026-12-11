@@ -72,6 +72,11 @@ for (const cat of categorias) {
 
 document.getElementById('cerrar').onclick = () => visor.close();
 
+// Cerrar el visor al hacer clic fuera de la imagen (en el fondo oscuro)
+visor.addEventListener('click', (e) => {
+  if (e.target === visor) visor.close();
+});
+
 // Pasar de una foto a otra con las flechas del teclado (Escape cierra el visor)
 visor.addEventListener('keydown', (e) => {
   if (e.key === 'ArrowLeft') mostrar(actual - 1);

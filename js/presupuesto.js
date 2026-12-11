@@ -19,7 +19,7 @@ function calcular() {
   $('total').value = ((producto + extras) * (1 - descuento)).toFixed(2) + ' €';
 }
 
-// Reglas de validación de los datos de contacto
+// Reglas de validación de los datos de contacto oara el presupuesto
 const reglas = {
   nombre:    [/^[A-Za-zÁÉÍÓÚÜÑáéíóúüñ ]{1,15}$/, 'Introduce un nombre de máximo 15 caracteres.'],
   apellidos: [/^[A-Za-zÁÉÍÓÚÜÑáéíóúüñ ]{1,40}$/, 'Introduce un apellido de máximo 40 caracteres.'],
