@@ -1,6 +1,6 @@
 # Sabor & Sal Catering
 
-Sitio web de una empresa de catering de Bilbao (Bizkaia), desarrollado con **HTML, CSS y JavaScript puro** (sin frameworks) como proyecto del examen final de JavaScript de Técnico Superior en Desarrollo de Aplicaciones Web.
+Sitio web de una empresa de catering de Bilbao (Bizkaia), desarrollado con **HTML, CSS y JavaScript ** (sin frameworks) como proyecto del examen final de JavaScript de Técnico Superior en Desarrollo de Aplicaciones Web.
 
 La web presenta los servicios de la empresa, muestra una galería de sus trabajos, permite calcular un presupuesto orientativo y ofrece un mapa con la ruta hasta el local.
 
