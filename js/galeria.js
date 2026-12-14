@@ -23,35 +23,31 @@ const categorias = ['Todas', 'Cóctel', 'Banquete', 'Postres', 'Brunch'];
 
 const galeria = document.getElementById('galeria');
 const filtros = document.getElementById('filtros');
-const visor = document.getElementById('visor');
-const visorImg = document.getElementById('visor-img');
-const visorTitulo = document.getElementById('visor-titulo');
-const visorDesc = document.getElementById('visor-desc');
-
-let visibles = []; // fotos de la categoría que se está mostrando
-let actual = 0;    // posición de la foto abierta en el visor
-
-function mostrar(i) {
-  actual = (i + visibles.length) % visibles.length;
-  const f = visibles[actual];
-  visorImg.src = f.src;
-  visorImg.alt = f.alt;
-  visorTitulo.textContent = f.alt;
-  visorDesc.textContent = f.desc;
+// Abre el visor Fancybox con las fotos visibles, empezando por la pulsada.
+// Fancybox se encarga de las flechas, el teclado, el zoom, el gesto de deslizar y el cierre.
+function abrirVisor(visibles, i) {
+  Fancybox.show(
+    visibles.map(f => ({
+      src: f.src,
+      type: 'image',
+      caption: `<strong>${f.alt}</strong>${f.desc}`
+    })),
+    {
+      startIndex: i,
+      Thumbs: { type: 'classic' } // miniaturas debajo de la foto
+    }
+  );
 }
 
 // Muestra las fotos de la categoría elegida
 function pintar(cat) {
   galeria.innerHTML = '';
-  visibles = fotos.filter(f => cat === 'Todas' || f.cat === cat);
+  const visibles = fotos.filter(f => cat === 'Todas' || f.cat === cat);
   visibles.forEach((f, i) => {
     const img = document.createElement('img');
     img.src = f.src;
     img.alt = f.alt;
-    img.onclick = () => {
-      mostrar(i);
-      visor.showModal();
-    };
+    img.onclick = () => abrirVisor(visibles, i);
     galeria.appendChild(img);
   });
 }
@@ -70,16 +66,4 @@ for (const cat of categorias) {
   filtros.appendChild(b);
 }
 
-document.getElementById('cerrar').onclick = () => visor.close();
-
-// Cerrar el visor al hacer clic fuera de la imagen (en el fondo oscuro)
-visor.addEventListener('click', (e) => {
-  if (e.target === visor) visor.close();
-});
-
-// Pasar de una foto a otra con las flechas del teclado (Escape cierra el visor)
-visor.addEventListener('keydown', (e) => {
-  if (e.key === 'ArrowLeft') mostrar(actual - 1);
-  if (e.key === 'ArrowRight') mostrar(actual + 1);
-});
 pintar('Todas');

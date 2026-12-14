@@ -228,35 +228,10 @@ output{
     cursor: zoom-in;
 }
 
-/* Visor de imágenes */
-dialog{
-    border: 0;
-    padding: 1rem;
-    width: min(600px, 90vw); /* mismo ancho para todas las imágenes del visor */
-    box-sizing: border-box;
-}
-dialog::backdrop{
-    background: rgba(0,0,0,.7);
-}
-
-/* Imagen del visor: misma proporción para todas y recortando sin deformar la foto */
-dialog img {
-    width: 100%;
-    aspect-ratio: 4 / 3;      
-    max-height: 60vh;
-    object-fit: cover;        
-    border-radius: 4px;
+/* Pie de foto del visor Fancybox: título en negrita y descripción debajo */
+.fancybox__caption strong {
     display: block;
-    margin-bottom: .8rem;
-}
-
-dialog h3 {
-    margin: 0 0 .3rem;
-}
-
-dialog p {
-    margin: 0 0 .8rem;
-    line-height: 1.4;
+    margin-bottom: .3rem;
 }
 
 /* Mapa con el tamaño adecuado */
