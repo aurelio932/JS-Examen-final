@@ -1,22 +1,46 @@
-// Mapa
-const destino = L.latLng(43.2630, -2.9350);
-const mapa = L.map('mapa').setView(destino, 15);
-L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-  attribution: '© OpenStreetMap'
-}).addTo(mapa);
-L.marker(destino).addTo(mapa).bindPopup('Sabor & Sal Catering').openPopup();
+let options = {
+  enableHighAccuracy: true,
+  timeout: 5000,
+  maximumAge: 0
+};
 
-const msg = document.getElementById('msg');
-let ruta = null;
+if(navigator.geolocation) {
+  navigator.geolocation.getCurrentPosition(
+    success,
+    error,
+    options
+  );
+}else{
+  alert("Los servicios de geolocalización no están disponibles en este navegador.");
+}
 
-document.getElementById('calcular').addEventListener('click', () => {
-  if (!navigator.geolocation) { msg.textContent = 'Tu navegador no permite geolocalización.'; return; }
-  msg.textContent = 'Buscando tu ubicación...';
-  navigator.geolocation.getCurrentPosition(pos => {
-    ale
-    msg.textContent = '';
-    if (ruta) mapa.removeControl(ruta);
-    const origen = L.latLng(pos.coords.latitude, pos.coords.longitude);
-    ruta = L.Routing.control({ waypoints: [origen, destino], language: 'es' }).addTo(mapa);
-  }, () => msg.textContent = 'No se pudo obtener tu ubicación.');
-});
+function success(position){
+  let latitude = position.coords.latitude;
+  let longitude = position.coords.longitude;
+
+  let mapa = L.map('mapa',{
+    center: [latitude, longitude],
+    zoom: 13
+  });
+  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'}).addTo(mapa);
+
+  // Calcular la ruta
+
+  let control = L.Routing.control({
+    waypoints:[
+      L.latLng(latitude, longitude),
+      L.latLng(43.2630, -2.9350)
+    ],
+    language: 'es',
+    routeWhileDragging: true
+  }).addTo(mapa);
+}
+
+  function error(err){
+    let mapa = L.map('mapa',{
+      center: [43.2630, -2.9350],
+      zoom: 13
+    });
+    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'}).addTo(mapa);
+    L.marker([43.2630, -2.9350]).addTo(mapa).bindPopup('Sabor & Sal Catering').openPopup();
+  }
