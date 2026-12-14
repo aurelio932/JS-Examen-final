@@ -84,15 +84,8 @@ La web presenta los servicios de la empresa, muestra una galería de sus trabajo
 
 El proyecto no necesita instalación, pero **debe abrirse desde un servidor local**: si se abre `index.html` con doble clic (`file://`), el navegador bloquea el `fetch` de las noticias.
 
-**Opción 2 — Node.js**
-```bash
-npx serve .
-```
-Después, abrir en el navegador la dirección que aparece en la terminal (por ejemplo, `http://localhost:3000`).
-
 > **Nota:** la geolocalización solo funciona en `localhost` o bajo HTTPS, y el navegador pedirá permiso para usar la ubicación. Se necesita conexión a internet para cargar las librerías por CDN y los mapas.
 
----
 
 ## Autor
 
